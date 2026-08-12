@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARIPRAKASH — SOFTWARE DEVELOPER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   ROOT TOKENS
+===================================================== */
+:root{
+  --bg:       #04070f;
+  --bg2:      #070c18;
+  --surface:  #0b1120;
+  --surface2: #0f1929;
+  --border:   rgba(0,210,255,0.11);
+  --accent:   #00d2ff;
+  --accent2:  #0057ff;
+  --accent3:  #ff2f6e;
+  --gold:     #ffcc44;
+  --green:    #00ffb3;
+  --text:     #e6effe;
+  --muted:    #5e7a9a;
+  --fh: 'Bebas Neue', sans-serif;
+  --fm: 'Space Mono', monospace;
+  --fb: 'DM Sans', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);cursor:none;overflow-x:hidden;font-size:16px;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%}
+
+/* =====================================================
+   CURSOR
+===================================================== */
+#cur{position:fixed;width:11px;height:11px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform .1s}
+#cur-ring{position:fixed;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--accent);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .25s;opacity:.75}
+
+/* =====================================================
+   LOADER
+===================================================== */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s .5s,visibility .8s .5s}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.ld-name{font-family:var(--fh);font-size:clamp(2.5rem,9vw,6rem);letter-spacing:.25em;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 2s linear infinite}
+.ld-role{font-family:var(--fm);font-size:.7rem;color:var(--muted);letter-spacing:.3em;margin-top:.4rem}
+.ld-bar-wrap{width:200px;height:2px;background:rgba(0,210,255,.12);margin-top:2rem;border-radius:2px;overflow:hidden}
+.ld-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));animation:loadbar 1.7s ease forwards}
+@keyframes loadbar{to{width:100%}}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+
+/* =====================================================
+   PARTICLE CANVAS
+===================================================== */
+#pcv{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+
+/* =====================================================
+   NAV
+===================================================== */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2.5rem;background:rgba(4,7,15,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,210,255,.06);transition:background .3s}
+nav.scrolled{background:rgba(4,7,15,.97)}
+.nav-logo{font-family:var(--fh);font-size:1.15rem;letter-spacing:.22em;color:var(--accent)}
+.nav-ul{display:flex;gap:1.75rem;list-style:none}
+.nav-ul a{font-family:var(--fm);font-size:.65rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;transition:color .2s;position:relative;padding-bottom:3px}
+.nav-ul a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--accent);transition:width .25s}
+.nav-ul a:hover,.nav-ul a.active{color:var(--text)}
+.nav-ul a:hover::after,.nav-ul a.active::after{width:100%}
+.nav-ul a.active{color:var(--accent)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px}
+.hamburger span{display:block;width:23px;height:1.5px;background:var(--text);transition:all .3s}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+section{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 2rem}
+.sec{padding:6rem 0}
+
+/* section header */
+.sec-hd{display:flex;align-items:center;gap:1rem;margin-bottom:3rem}
+.sec-num{font-family:var(--fm);font-size:.68rem;color:var(--accent);letter-spacing:.22em}
+.sec-title{font-family:var(--fh);font-size:clamp(1.8rem,5vw,3.2rem);letter-spacing:.04em}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+
+/* =====================================================
+   HERO
+===================================================== */
+.hero-wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 2rem 4rem;max-width:1120px;margin:0 auto;gap:1.15rem;position:relative}
+.hero-eyebrow{font-family:var(--fm);font-size:.7rem;color:var(--accent);letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::before{content:'';display:inline-block;width:38px;height:1px;background:var(--accent)}
+.hero-name{font-family:var(--fh);font-size:clamp(3.2rem,11vw,9rem);line-height:.92;letter-spacing:.02em;background:linear-gradient(135deg,#e6effe 0%,var(--accent) 35%,var(--accent2) 65%,#e6effe 100%);background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4.5s linear infinite}
+.hero-role{font-family:var(--fm);font-size:clamp(.75rem,2.2vw,.95rem);color:var(--gold);letter-spacing:.1em}
+.hero-desc{max-width:540px;color:var(--muted);font-size:.93rem;line-height:1.78}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:.4rem}
+.btn{font-family:var(--fm);font-size:.72rem;letter-spacing:.1em;padding:.62rem 1.45rem;border:1px solid var(--border);color:var(--text);background:transparent;cursor:none;position:relative;overflow:hidden;transition:color .3s,border-color .3s;clip-path:polygon(7px 0%,100% 0%,calc(100% - 7px) 100%,0% 100%);display:inline-block}
+.btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent2),var(--accent));transform:translateX(-100%);transition:transform .35s ease;z-index:-1}
+.btn:hover::before{transform:translateX(0)}
+.btn:hover{border-color:var(--accent);color:var(--bg)}
+.btn-p{background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--bg);border:none}
+.btn-p::before{background:linear-gradient(135deg,var(--accent),var(--gold))}
+.btn-p:hover{color:var(--bg)}
+.scroll-hint{display:flex;align-items:center;gap:.5rem;font-family:var(--fm);font-size:.66rem;color:var(--muted);letter-spacing:.15em;margin-top:.8rem;animation:sbounce 2.2s ease-in-out infinite}
+.scroll-hint::before{content:'↓';font-size:.95rem;color:var(--accent)}
+@keyframes sbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* 3D floating card */
+.hero-card-wrap{position:absolute;right:0;top:50%;transform:translateY(-50%);perspective:900px}
+.hero-card{width:210px;padding:1.4rem;background:var(--surface);border:1px solid var(--border);animation:float3d 7s ease-in-out infinite;transform-style:preserve-3d;box-shadow:0 24px 70px rgba(0,210,255,.07),inset 0 1px 0 rgba(0,210,255,.1)}
+@keyframes float3d{
+  0%  {transform:rotateX(0)   rotateY(0)    translateY(0)}
+  25% {transform:rotateX(8deg)rotateY(-11deg)translateY(-13px)}
+  50% {transform:rotateX(-4deg)rotateY(13deg)translateY(9px)}
+  75% {transform:rotateX(6deg)rotateY(-8deg) translateY(-7px)}
+  100%{transform:rotateX(0)   rotateY(0)    translateY(0)}
+}
+.cstat{margin-bottom:.85rem}
+.cstat:last-child{margin-bottom:0}
+.clbl{font-family:var(--fm);font-size:.56rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
+.cval{font-family:var(--fh);font-size:1.75rem;color:var(--accent);line-height:1.05;margin-top:.1rem}
+.cnote{font-size:.68rem;color:var(--muted)}
+.cdiv{height:1px;background:var(--border);margin:.65rem 0}
+
+/* =====================================================
+   MARQUEE
+===================================================== */
+.marquee-sec{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);padding:1.1rem 0}
+.mq-track{display:flex;gap:3.5rem;animation:mq 25s linear infinite;width:max-content}
+.mq-item{font-family:var(--fm);font-size:.65rem;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:1rem}
+.mq-item::after{content:'◆';color:var(--accent);font-size:.48rem}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* =====================================================
+   ABOUT
+===================================================== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-text p{color:var(--muted);font-size:.92rem;line-height:1.82;margin-bottom:1rem}
+.about-text p:last-child{margin-bottom:0}
+.hi{color:var(--text)}
+
+/* avatar ripple */
+.av-wrap{display:flex;justify-content:flex-end}
+.av-ring-box{position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center}
+.rring{position:absolute;border-radius:50%;border:1.5px solid var(--accent);opacity:0;animation:rpout 3.2s ease-out infinite}
+.rring:nth-child(1){width:100%;height:100%;animation-delay:0s}
+.rring:nth-child(2){width:142%;height:142%;animation-delay:.95s}
+.rring:nth-child(3){width:178%;height:178%;animation-delay:1.9s}
+@keyframes rpout{0%{opacity:.55;transform:scale(.82)}100%{opacity:0;transform:scale(1.18)}}
+.av-core{position:relative;z-index:2;width:118px;height:118px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:2.9rem;color:var(--bg);animation:avpulse 3.2s ease-in-out infinite;box-shadow:0 0 40px rgba(0,210,255,.28)}
+@keyframes avpulse{0%,100%{box-shadow:0 0 20px rgba(0,210,255,.2)}50%{box-shadow:0 0 58px rgba(0,210,255,.55)}}
+
+/* =====================================================
+   SKILLS
+===================================================== */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem}
+.sk-cat{background:var(--surface);border:1px solid var(--border);padding:1.7rem;position:relative;overflow:hidden;transition:border-color .3s}
+.sk-cat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);transform:scaleX(0);transition:transform .45s ease;transform-origin:left}
+.sk-cat:hover::before{transform:scaleX(1)}
+.sk-cat:hover{border-color:rgba(0,210,255,.25)}
+.sk-cat-ttl{font-family:var(--fm);font-size:.62rem;color:var(--accent);letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.2rem}
+.sk-item{margin-bottom:.88rem}
+.sk-item:last-child{margin-bottom:0}
+.sk-row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--text);margin-bottom:.32rem}
+.sk-pct{color:var(--muted);font-family:var(--fm);font-size:.66rem}
+.sk-bg{height:3px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.sk-fill{height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width 1.35s cubic-bezier(.17,.67,.35,1) .05s}
+
+/* tag pills */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.4rem}
+.tag{font-family:var(--fm);font-size:.58rem;padding:.2rem .62rem;border:1px solid rgba(0,210,255,.18);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;transition:border-color .2s,color .2s}
+.tag:hover{border-color:var(--accent);color:var(--accent)}
+
+/* =====================================================
+   EXPERIENCE
+===================================================== */
+.exp-card{background:var(--surface);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden}
+.exp-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.exp-hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.7rem}
+.exp-title{font-family:var(--fh);font-size:1.4rem;letter-spacing:.05em}
+.exp-period{font-family:var(--fm);font-size:.66rem;color:var(--accent);background:rgba(0,210,255,.07);padding:.28rem .72rem;border:1px solid rgba(0,210,255,.2);letter-spacing:.1em;white-space:nowrap;height:fit-content}
+.exp-co{font-family:var(--fm);font-size:.75rem;color:var(--gold);letter-spacing:.1em;margin-bottom:.75rem}
+.exp-ul{list-style:none}
+.exp-ul li{font-size:.87rem;color:var(--muted);line-height:1.75;padding-left:1.2rem;position:relative;margin-bottom:.42rem}
+.exp-ul li::before{content:'›';position:absolute;left:0;color:var(--accent)}
+
+/* =====================================================
+   PROJECTS
+===================================================== */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.65rem}
+/* featured span 2 cols */
+.proj-feat{grid-column:span 2}
+@media(max-width:740px){.proj-feat{grid-column:span 1}}
+
+.pcard{background:var(--surface);border:1px solid var(--border);padding:1.9rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pcard::before{content:'';position:absolute;top:0;left:-200%;right:-200%;height:2px;background:linear-gradient(90deg,transparent,var(--accent3),var(--accent),var(--accent2),transparent);transition:left .55s ease,right .55s ease}
+.pcard:hover::before{left:0;right:0}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 22px 60px rgba(0,210,255,.09)}
+.pcard-tags{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.9rem}
+.ptag{font-family:var(--fm);font-size:.56rem;padding:.18rem .55rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(0,210,255,.18);color:var(--muted)}
+.pcard-title{font-family:var(--fh);font-size:1.45rem;line-height:1.18;letter-spacing:.04em;margin-bottom:.65rem}
+.pcard-desc{font-size:.85rem;color:var(--muted);line-height:1.73;margin-bottom:1.1rem}
+.pcard-foot{display:flex;justify-content:space-between;align-items:center}
+.pstat{font-family:var(--fm);font-size:.68rem;color:var(--green);display:flex;align-items:center;gap:.45rem}
+.pstat::before{content:'◈';font-size:.55rem}
+.plink{font-family:var(--fm);font-size:.68rem;color:var(--accent2);letter-spacing:.07em;border-bottom:1px solid rgba(0,87,255,.3);transition:color .2s,border-color .2s;padding-bottom:1px}
+.plink:hover{color:var(--accent);border-color:var(--accent)}
+
+/* =====================================================
+   CERTIFICATIONS
+===================================================== */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.cert-card{background:var(--surface);border:1px solid var(--border);padding:2rem;text-align:center;transition:transform .3s,box-shadow .3s}
+.cert-card:hover{transform:translateY(-4px);box-shadow:0 18px 46px rgba(0,210,255,.1)}
+.cert-badge{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 1rem;box-shadow:0 0 28px rgba(0,210,255,.3)}
+.cert-org{font-family:var(--fm);font-size:.62rem;letter-spacing:.2em;color:var(--gold);margin-bottom:.4rem}
+.cert-name{font-family:var(--fm);font-size:.77rem;color:var(--text);letter-spacing:.06em;margin-bottom:.3rem}
+.cert-yr{font-size:.68rem;color:var(--muted)}
+
+/* =====================================================
+   EDUCATION
+===================================================== */
+.edu-line{position:relative;padding-left:2.5rem}
+.edu-line::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--accent),rgba(0,210,255,.08))}
+.edu-item{position:relative;margin-bottom:2.5rem}
+.edu-item:last-child{margin-bottom:0}
+.edu-item::before{content:'';position:absolute;left:-2.5rem;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);transform:translateX(calc(-50% + .5px))}
+.edu-deg{font-family:var(--fh);font-size:1.4rem;letter-spacing:.04em}
+.edu-sch{font-family:var(--fm);font-size:.72rem;color:var(--gold);letter-spacing:.1em;margin:.3rem 0}
+.edu-meta{display:flex;gap:1.5rem;flex-wrap:wrap;font-family:var(--fm);font-size:.68rem;color:var(--muted);margin-top:.3rem}
+.edu-hi{color:var(--accent)}
+
+/* =====================================================
+   CONTACT
+===================================================== */
+.s-contact{text-align:center;position:relative;overflow:hidden}
+.crip-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
+.crip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(0,210,255,.1);animation:crout 4.2s ease-out infinite}
+.crip:nth-child(1){width:220px;height:220px;animation-delay:0s}
+.crip:nth-child(2){width:450px;height:450px;animation-delay:1.05s}
+.crip:nth-child(3){width:680px;height:680px;animation-delay:2.1s}
+.crip:nth-child(4){width:910px;height:910px;animation-delay:3.15s}
+@keyframes crout{0%{opacity:.5;transform:translate(-50%,-50%) scale(.88)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.12)}}
+.contact-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
+.c-tag{font-family:var(--fm);font-size:.72rem;color:var(--muted);letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.4rem}
+.c-email{font-family:var(--fh);font-size:clamp(1.3rem,4.2vw,2.8rem);color:var(--accent);letter-spacing:.04em;display:block;text-shadow:0 0 40px rgba(0,210,255,.32);transition:text-shadow .3s}
+.c-email:hover{text-shadow:0 0 75px rgba(0,210,255,.7)}
+.c-phone{font-family:var(--fm);font-size:.83rem;color:var(--muted);margin-top:.75rem;letter-spacing:.12em}
+.c-loc{font-family:var(--fm);font-size:.72rem;color:var(--muted);margin-top:.3rem;letter-spacing:.1em}
+.c-links{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.c-lnk{font-family:var(--fm);font-size:.7rem;letter-spacing:.18em;color:var(--muted);border-bottom:1px solid transparent;transition:color .2s,border-color .2s;padding-bottom:2px;text-transform:uppercase}
+.c-lnk:hover{color:var(--accent);border-color:var(--accent)}
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+.rv{opacity:0;transition:opacity .72s ease,transform .75s cubic-bezier(.17,.67,.35,1.2)}
+.rv.fu{transform:translateY(42px)}
+.rv.sl{transform:translateX(-52px)}
+.rv.sr{transform:translateX(52px)}
+.rv.on{opacity:1!important;transform:translate(0,0)!important}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer{border-top:1px solid var(--border);padding:1.8rem 2rem;text-align:center;font-family:var(--fm);font-size:.63rem;color:var(--muted);letter-spacing:.15em;position:relative;z-index:1}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media(max-width:960px){
+  .hero-card-wrap{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .av-wrap{justify-content:flex-start;margin-top:2.5rem}
+}
+@media(max-width:768px){
+  .nav-ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(4,7,15,.98);border-bottom:1px solid var(--border)}
+  .nav-ul.open{display:flex}
+  .nav-ul li a{padding:.85rem 2rem;display:block;font-size:.76rem}
+  .hamburger{display:flex}
+}
+@media(max-width:560px){
+  .hero-wrap{padding:7rem 1.5rem 3rem}
+  .wrap{padding:0 1.25rem}
+  .exp-hd{flex-direction:column}
+  nav{padding:1rem 1.5rem}
+  .sec-title{font-size:1.8rem}
+  .cert-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-name">HARIPRAKASH</div>
+  <div class="ld-role">SOFTWARE DEVELOPER</div>
+  <div class="ld-bar-wrap"><div class="ld-bar"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- PARTICLE BG -->
+<canvas id="pcv"></canvas>
+
+<!-- NAV -->
+<nav id="mnav">
+  <div class="nav-logo">HARI</div>
+  <ul class="nav-ul" id="navul">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+<section id="home">
+  <div class="hero-wrap">
+    <div class="hero-eyebrow">Available for Opportunities — 2026</div>
+    <h1 class="hero-name">HARIPRAKASH</h1>
+  <div class="hero-role">SOFTWARE DEVELOPER</div>
+    <p class="hero-desc">Building scalable backend systems, data-driven APIs, and intelligent dashboards. Passionate about clean architecture, real-time analytics, and turning raw data into decisions.</p>
+    <div class="hero-btns">
+      <a href="mailto:hariprakashn908@gmail.com" class="btn btn-p">Get In Touch</a>
+      <a href="https://github.com/hariprakash77" target="_blank" class="btn">GitHub →</a>
+      <a href="https://linkedin.com/in/hariprakash-n-334b0b384" target="_blank" class="btn">LinkedIn →</a>
+    </div>
+    <div class="scroll-hint">Scroll to Explore</div>
+
+    <!-- 3D floating stat card -->
+    <div class="hero-card-wrap">
+      <div class="hero-card">
+        <div class="cstat">
+          <div class="clbl">Projects</div>
+          <div class="cval">07</div>
+          <div class="cnote">Full-stack &amp; BI</div>
+        </div>
+        <div class="cdiv"></div>
+        <div class="cstat">
+          <div class="clbl">NLP Accuracy</div>
+          <div class="cval">91%</div>
+          <div class="cnote">ToxicNet</div>
+        </div>
+        <div class="cdiv"></div>
+        <div class="cstat">
+          <div class="clbl">CGPA</div>
+          <div class="cval">8.05</div>
+          <div class="cnote">B.Tech AI &amp; DS</div>
+        </div>
+        <div class="cdiv"></div>
+        <div class="cstat">
+          <div class="clbl">Certifications</div>
+          <div class="cval">02</div>
+          <div class="cnote">HackerRank</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-sec">
+  <div class="mq-track">
+    <div class="mq-item">AK Infopark</div>
+    <div class="mq-item">Python Developer</div>
+    <div class="mq-item">Flask &amp; REST APIs</div>
+    <div class="mq-item">Backend Development</div>
+    <div class="mq-item">Power BI &amp; DAX</div>
+    <div class="mq-item">Machine Learning</div>
+    <div class="mq-item">NLP &amp; VADER</div>
+    <div class="mq-item">SQL &amp; ETL</div>
+    <div class="mq-item">Data Analytics</div>
+    <div class="mq-item">HackerRank Certified</div>
+    <div class="mq-item">Sun College of Engg</div>
+    <div class="mq-item">Netlify Deployed</div>
+    <!-- duplicate for seamless scroll -->
+    <div class="mq-item">AK Infopark</div>
+    <div class="mq-item">Python Developer</div>
+    <div class="mq-item">Flask &amp; REST APIs</div>
+    <div class="mq-item">Backend Development</div>
+    <div class="mq-item">Power BI &amp; DAX</div>
+    <div class="mq-item">Machine Learning</div>
+    <div class="mq-item">NLP &amp; VADER</div>
+    <div class="mq-item">SQL &amp; ETL</div>
+    <div class="mq-item">Data Analytics</div>
+    <div class="mq-item">HackerRank Certified</div>
+    <div class="mq-item">Sun College of Engg</div>
+    <div class="mq-item">Netlify Deployed</div>
+  </div>
+</div>
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-hd rv fu">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text rv sl">
+        <p>I'm a <span class="hi">final-year B.Tech student in Artificial Intelligence &amp; Data Science</span> at Sun College of Engineering and Technology, Nagercoil — graduating 2026 with a CGPA of 8.05.</p>
+        <p>My internship at <span class="hi">AK Infopark</span> put me through the full data engineering cycle — ETL pipelines, ML model deployment, KPI reporting, and Agile teamwork. I shipped reproducible, production-ready code that fed real decisions.</p>
+        <p>I design backend systems with Flask, model data with Python, and build BI dashboards that tell sharp stories. From a live NLP content moderation API to a responsive e-commerce frontend deployed on Netlify, I build across the stack.</p>
+      </div>
+      <div class="av-wrap rv sr">
+        <div class="av-ring-box">
+          <div class="rring"></div>
+          <div class="rring"></div>
+          <div class="rring"></div>
+          <div class="av-core">HN</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SKILLS
+========================================================= -->
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="sec-hd rv fu">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Technical Skills</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-grid">
+
+      <div class="sk-cat rv fu">
+        <div class="sk-cat-ttl">Languages</div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Python</span><span class="sk-pct">95%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="95"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Java</span><span class="sk-pct">90%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="95"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>OOP</span><span class="sk-pct">92%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="88"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>SQL</span><span class="sk-pct">90%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="90"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Data Structures & Algorithms</span><span class="sk-pct">78%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="78"></div></div>
+        </div>
+      </div>
+
+      <div class="sk-cat rv fu">
+        <div class="sk-cat-ttl">Backend Development</div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Django</span><span class="sk-pct">88%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="88"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Flask</span><span class="sk-pct">84%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="84"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>RESTAPIs</span><span class="sk-pct">85%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="85"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>CRUD Operations</span><span class="sk-pct">95%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="85"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>API Development</span><span class="sk-pct">87%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="87"></div></div>
+        </div>
+      </div>
+
+      <div class="sk-cat rv fu">
+        <div class="sk-cat-ttl">Data &amp; ML</div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Pandas / NumPy</span><span class="sk-pct">92%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="92"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Scikit-learn / NLP / VADER</span><span class="sk-pct">84%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="84"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>ETL Pipelines / EDA</span><span class="sk-pct">87%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="87"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Matplotlib / Seaborn</span><span class="sk-pct">83%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="83"></div></div>
+        </div>
+      </div>
+
+      <div class="sk-cat rv fu">
+        <div class="sk-cat-ttl">Development</div>
+        <div class="sk-item">
+          <div class="sk-row"><span>HTML / CSS / JavaScript</span><span class="sk-pct">92%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="92"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>jinja2</span><span class="sk-pct">84%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="84"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Authentication / Authorization</span><span class="sk-pct">87%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="87"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Debugging / Troubleshooting</span><span class="sk-pct">83%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="83"></div></div>
+        </div>
+      </div>
+
+      <div class="sk-cat rv fu">
+        <div class="sk-cat-ttl">Tools & Practices</div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Git / Github</span><span class="sk-pct">92%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="92"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Postman</span><span class="sk-pct">84%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="84"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Agile / SDLC</span><span class="sk-pct">87%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="87"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Testing / Exception Handling</span><span class="sk-pct">83%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="83"></div></div>
+        </div>
+      </div>
+
+
+
+      <div class="sk-cat rv fu">
+        <div class="sk-cat-ttl">Databases</div>
+        <div class="sk-item">
+          <div class="sk-row"><span>MySQL</span><span class="sk-pct">92%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="92"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Sqlite</span><span class="sk-pct">84%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="84"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Database design</span><span class="sk-pct">87%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="87"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>SQL Queries</span><span class="sk-pct">83%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="83"></div></div>
+        </div>
+         <div class="sk-item">
+          <div class="sk-row"><span>Joins / Window Functions/ SubQueries </span><span class="sk-pct">87%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="87"></div></div>
+        </div>
+      </div>
+
+
+      <div class="sk-cat rv fu">
+        <div class="sk-cat-ttl">BI &amp; Tools</div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Power BI / DAX / Power Query</span><span class="sk-pct">88%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="88"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>KPI Dashboards</span><span class="sk-pct">86%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="86"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Git / GitHub / Linux</span><span class="sk-pct">82%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="82"></div></div>
+        </div>
+        <div class="sk-item">
+          <div class="sk-row"><span>Postman / VS Code</span><span class="sk-pct">80%</span></div>
+          <div class="sk-bg"><div class="sk-fill" data-w="80"></div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- core concepts tag cloud -->
+    <div style="margin-top:2rem" class="rv fu">
+      <div style="font-family:var(--fm);font-size:.62rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.9rem">Core Concepts</div>
+      <div class="tag-cloud">
+        <span class="tag">Data Structures &amp; Algorithms</span>
+        <span class="tag">SDLC &amp; Agile</span>
+        <span class="tag">API Integration</span>
+        <span class="tag">Backend Architecture</span>
+        <span class="tag">Business Intelligence</span>
+        <span class="tag">Data Cleaning</span>
+        <span class="tag">Predictive Modeling</span>
+        <span class="tag">Customer Segmentation</span>
+        <span class="tag">Trend Analysis</span>
+        <span class="tag">Drill-through Reports</span>
+        <span class="tag">Authentication &amp; Authorization</span>
+        <span class="tag">Server-Side Development</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     EXPERIENCE
+========================================================= -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="sec-hd rv fu">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Experience</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="exp-card rv sl">
+      <div class="exp-hd">
+        <div class="exp-title">Data Science with Python Intern</div>
+        <div class="exp-period">AUG 2025 — SEP 2025</div>
+      </div>
+      <div class="exp-co">AK INFOPARK &nbsp;·&nbsp; NAGERCOIL, TAMIL NADU</div>
+      <ul class="exp-ul">
+        <li>Developed Python-based applications using Object-Oriented Programming and Scikit-learn, translating practical requirements into functional software solutions.</li>
+        <li>Performed debugging, testing, and exception handling to identify application issues, resolve errors, and improve overall software reliability.</li>
+        <li>Followed Git, Agile, and SDLC practices throughout development, version control, testing, and delivery of Python applications.</li>
+      
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PROJECTS
+========================================================= -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sec-hd rv fu">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Projects</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="proj-grid">
+
+      <!-- Featured: ToxicNet -->
+      <div class="pcard proj-feat rv fu">
+        <div class="pcard-tags">
+          <span class="ptag">Python</span><span class="ptag">Flask</span><span class="ptag">NLP</span>
+          <span class="ptag">VADER</span><span class="ptag">Scikit-learn</span><span class="ptag">REST API</span>
+        </div>
+        <div class="pcard-title">Intelligent Hate Speech Detection &amp; Content Filtering</div>
+        <p class="pcard-desc">Developed Flask API using VADER to analyze harmful social media content.
+Tested 800+ inputs, improving detection accuracy and backend reliability.
+Implemented validation, CRUD operations, debugging, and exception handling.</p>
+        <div class="pcard-foot">
+          <div class="pstat">91% classification accuracy</div>
+          <a href="https://github.com/hariprakash77/ToxicNet" target="_blank" class="plink">GitHub →</a>
+        </div>
+      </div>
+
+      <!-- JeevaDhara -->
+      <div class="pcard rv fu">
+        <div class="pcard-tags">
+          <span class="ptag">Python</span><span class="ptag">Flask</span>
+          <span class="ptag">SQLite</span><span class="ptag">Jinja2</span>
+        </div>
+        <div class="pcard-title">JeevaDhara — Blood Donor Management</div>
+        <p class="pcard-desc">Developed Flask application managing 500+ donor records using SQLite.
+Implemented compatibility algorithm achieving 90% donor-patient matching accuracy.
+Automated donor searches, reducing manual tracking time by 70%.</p>
+        <div class="pcard-foot">
+          <div class="pstat">90% match accuracy</div>
+          <a href="https://github.com/hariprakash77/JeevaDhara" target="_blank" class="plink">GitHub →</a>
+        </div>
+      </div>
+
+       <!-- Village Voice -->
+      <div class="pcard rv fu">
+        <div class="pcard-tags">
+          <span class="ptag">Python</span><span class="ptag">Django</span>
+          <span class="ptag">SQLite</span><span class="ptag">Jinja2</span>
+        </div>
+        <div class="pcard-title">Village Voice — Community Feedback Platform</div>
+        <p class="pcard-desc">Built Django REST API with JWT authentication and custom user management.
+Developed issue reporting with media uploads, GPS geotagging, and required fields.
+Implemented status tracking, role-based permissions, search, filtering, and deadlines.</p>
+        <div class="pcard-foot">
+          <div class="pstat">90% match accuracy</div>
+          <a href="https://github.com/hariprakash77/Village-Voice" target="_blank" class="plink">GitHub →</a>
+        </div>
+      </div>
+
+      <!-- Student Management -->
+      <div class="pcard rv fu">
+        <div class="pcard-tags">
+          <span class="ptag">Python</span><span class="ptag">Flask</span>
+          <span class="ptag">SQLite</span><span class="ptag">REST API</span>
+        </div>
+        <div class="pcard-title">Student Management System</div>
+        <p class="pcard-desc">Developed Flask application managing student records with 6 RESTful API endpoints, server-side validation, CRUD operations, and optimized SQL queries. Built using MVC design principles for maintainability and scalability.</p>
+        <div class="pcard-foot">
+          <div class="pstat">6 REST endpoints</div>
+          <a href="https://github.com/hariprakash77/Student-management-system" target="_blank" class="plink">GitHub →</a>
+        </div>
+      </div>
+
+      <!-- Weather Prediction -->
+      <div class="pcard rv fu">
+        <div class="pcard-tags">
+          <span class="ptag">Python</span><span class="ptag">Scikit-learn</span>
+          <span class="ptag">Pandas</span><span class="ptag">Matplotlib</span>
+        </div>
+        <div class="pcard-title">Weather Prediction System</div>
+        <p class="pcard-desc">ML forecasting model trained on historical weather data. Applied feature engineering, model evaluation, and performance optimization — visualized trends with Matplotlib.</p>
+        <div class="pcard-foot">
+          <div class="pstat">ML-powered forecast</div>
+          <a href="https://github.com/hariprakash77/Weather-API" target="_blank" class="plink">GitHub →</a>
+        </div>
+      </div>
+
+      <!-- Stylofy -->
+      <div class="pcard rv fu">
+        <div class="pcard-tags">
+          <span class="ptag">HTML</span><span class="ptag">CSS</span>
+          <span class="ptag">JavaScript</span><span class="ptag">Netlify</span>
+        </div>
+        <div class="pcard-title">Stylofy — E-commerce Website</div>
+        <p class="pcard-desc">Responsive e-commerce frontend with product browsing, search, and interactive filtering. Built with vanilla JS, optimized for mobile, and deployed live on Netlify.</p>
+        <div class="pcard-foot">
+          <div class="pstat">Live on Netlify</div>
+          <a href="https://github.com/hariprakash77/Stylofy" target="_blank" class="plink">GitHub →</a>
+        </div>
+      </div>
+
+      <!-- Customer Behaviour Dashboard -->
+      <div class="pcard rv fu">
+        <div class="pcard-tags">
+          <span class="ptag">Power BI</span><span class="ptag">SQL</span><span class="ptag">DAX</span>
+        </div>
+        <div class="pcard-title">Customer Behavior BI Dashboard</div>
+        <p class="pcard-desc">Interactive dashboard analyzing purchasing patterns across 10,000+ transactions. KPI metrics for CLV, AOV, and purchase frequency — built with Power Query, DAX, and optimized SQL joins.</p>
+        <div class="pcard-foot">
+          <div class="pstat">10,000+ transactions</div>
+          <a href="https://github.com/hariprakash77/Customer-Behaviour-dashboard" target="_blank" class="plink">GitHub →</a>
+        </div>
+      </div>
+
+      <!-- Superstore Sales -->
+      <div class="pcard rv fu">
+        <div class="pcard-tags">
+          <span class="ptag">Power BI</span><span class="ptag">SQL</span><span class="ptag">Data Modeling</span>
+        </div>
+        <div class="pcard-title">Superstore Sales Dashboard</div>
+        <p class="pcard-desc">Comprehensive sales dashboard monitoring revenue, profit, and customer performance across regions. Drill-through reports, regional analysis, and SQL aggregations to surface key growth opportunities.</p>
+        <div class="pcard-foot">
+          <div class="pstat">Regional drill-through</div>
+          <span style="font-family:var(--fm);font-size:.65rem;color:var(--muted)">Power BI</span>
+        </div>
+      </div>
+
+      <!-- Employee Attendance -->
+      <div class="pcard rv fu">
+        <div class="pcard-tags">
+          <span class="ptag">Power BI</span><span class="ptag">SQL</span><span class="ptag">Data Visualization</span>
+        </div>
+        <div class="pcard-title">Employee Attendance Dashboard</div>
+        <p class="pcard-desc">HR analytics dashboard monitoring attendance records, workforce trends, and employee performance. SQL-based data validation, KPI indicators, and interactive filters for real-time HR decision support.</p>
+        <div class="pcard-foot">
+          <div class="pstat">Real-time HR analytics</div>
+          <span style="font-family:var(--fm);font-size:.65rem;color:var(--muted)">Power BI</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CERTIFICATIONS
+========================================================= -->
+<section class="sec" id="certifications">
+  <div class="wrap">
+    <div class="sec-hd rv fu">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Certifications</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card rv sl">
+        <div class="cert-badge">🐍</div>
+        <div class="cert-org">HACKERRANK</div>
+        <div class="cert-name">Python (Basic)</div>
+        <div class="cert-yr">2026</div>
+      </div>
+      <div class="cert-card rv sr">
+        <div class="cert-badge">🗄️</div>
+        <div class="cert-org">HACKERRANK</div>
+        <div class="cert-name">SQL (Intermediate)</div>
+        <div class="cert-yr">2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     EDUCATION
+========================================================= -->
+<section class="sec" id="education">
+  <div class="wrap">
+    <div class="sec-hd rv fu">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">Education</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="edu-line">
+      <div class="edu-item rv sl">
+        <div class="edu-deg">B.Tech — Artificial Intelligence &amp; Data Science</div>
+        <div class="edu-sch">SUN COLLEGE OF ENGINEERING AND TECHNOLOGY · NAGERCOIL</div>
+        <div class="edu-meta"><span>2022 – 2026</span><span class="edu-hi">CGPA 8.05 / 10</span></div>
+      </div>
+      <div class="edu-item rv sl">
+        <div class="edu-deg">HSC — Higher Secondary Certificate</div>
+        <div class="edu-sch">GOVERNMENT HIGHER SECONDARY SCHOOL · PANDUGUDI</div>
+        <div class="edu-meta"><span>2022</span><span class="edu-hi">86%</span></div>
+      </div>
+      <div class="edu-item rv sl">
+        <div class="edu-deg">SSLC — Secondary School Leaving Certificate</div>
+        <div class="edu-sch">GOVERNMENT HIGHER SECONDARY SCHOOL · PANDUGUDI</div>
+        <div class="edu-meta"><span>2020</span><span class="edu-hi">89.5%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+<section class="sec s-contact" id="contact">
+  <div class="crip-wrap">
+    <div class="crip"></div><div class="crip"></div>
+    <div class="crip"></div><div class="crip"></div>
+  </div>
+  <div class="wrap">
+    <div class="sec-hd rv fu" style="justify-content:center">
+      <span class="sec-num">07</span>
+      <h2 class="sec-title">Let's Connect</h2>
+    </div>
+    <div class="contact-inner rv fu">
+      <div class="c-tag">Open to Full-Time Roles &amp; Freelance Work</div>
+      <a href="mailto:hariprakashn908@gmail.com" class="c-email">hariprakashn908@gmail.com</a>
+      <div class="c-phone">+91 88384 08883</div>
+      <div class="c-loc">CHENNAI, Tamil Nadu, India</div>
+      <div class="c-links">
+        <a href="https://linkedin.com/in/hariprakash-n-334b0b384" target="_blank" class="c-lnk">LinkedIn</a>
+        <a href="https://github.com/hariprakash77" target="_blank" class="c-lnk">GitHub</a>
+        <a href="mailto:hariprakashn908@gmail.com" class="c-lnk">Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Hariprakash &nbsp;·&nbsp; Software Developer &nbsp;·&nbsp; Pure HTML · CSS · JS
+</footer>
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+<script>
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 1950);
+});
+
+/* ── CURSOR ── */
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx = window.innerWidth/2, my = window.innerHeight/2, rx = mx, ry = my;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function tick(){
+  cur.style.left  = mx + 'px'; cur.style.top  = my + 'px';
+  rx += (mx-rx)*.13; ry += (my-ry)*.13;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button,.btn').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cur.style.transform    = 'translate(-50%,-50%) scale(2.3)';
+    ring.style.width       = '54px'; ring.style.height = '54px';
+    ring.style.borderColor = 'var(--accent3)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cur.style.transform    = 'translate(-50%,-50%) scale(1)';
+    ring.style.width       = '34px'; ring.style.height = '34px';
+    ring.style.borderColor = 'var(--accent)';
+  });
+});
+
+/* ── PARTICLE NETWORK ── */
+(function(){
+  const cv = document.getElementById('pcv');
+  const ctx = cv.getContext('2d');
+  let W, H;
+  const N = 80, CONN = 145;
+  const pts = [];
+  const mo = { x:-999, y:-999 };
+
+  function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+  document.addEventListener('mousemove', e => { mo.x = e.clientX; mo.y = e.clientY; });
+
+  class P {
+    constructor(){
+      this.x  = Math.random()*W; this.y  = Math.random()*H;
+      this.vx = (Math.random()-.5)*.45; this.vy = (Math.random()-.5)*.45;
+      this.r  = Math.random()*1.5+.5;
+    }
+    step(){
+      const dx = mo.x-this.x, dy = mo.y-this.y;
+      const d  = Math.sqrt(dx*dx+dy*dy);
+      if(d<135){ this.vx+=dx*.00013; this.vy+=dy*.00013; }
+      this.x+=this.vx; this.y+=this.vy;
+      const s=Math.sqrt(this.vx*this.vx+this.vy*this.vy);
+      if(s>1.15){ this.vx=this.vx/s*1.15; this.vy=this.vy/s*1.15; }
+      if(this.x<0||this.x>W) this.vx*=-1;
+      if(this.y<0||this.y>H) this.vy*=-1;
+    }
+  }
+  for(let i=0;i<N;i++) pts.push(new P());
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p => {
+      p.step();
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(0,210,255,.65)'; ctx.fill();
+    });
+    for(let i=0;i<N;i++){
+      for(let j=i+1;j<N;j++){
+        const a=pts[i],b=pts[j];
+        const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<CONN){
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+          ctx.strokeStyle=`rgba(0,210,255,${.17*(1-d/CONN)})`;
+          ctx.lineWidth=.65; ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── SCROLL REVEAL ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold:.1 });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+/* ── SKILL BARS ── */
+const sobs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.sk-fill').forEach(b => { b.style.width = b.dataset.w+'%'; });
+      sobs.unobserve(e.target);
+    }
+  });
+}, { threshold:.25 });
+document.querySelectorAll('.sk-cat').forEach(el => sobs.observe(el));
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('mnav').classList.toggle('scrolled', window.scrollY > 60);
+  let cur2 = '';
+  document.querySelectorAll('section[id]').forEach(s => {
+    if(window.scrollY >= s.offsetTop - 130) cur2 = s.id;
+  });
+  document.querySelectorAll('.nav-ul a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href')==='#'+cur2);
+  });
+}, { passive:true });
+
+/* ── MOBILE NAV ── */
+document.getElementById('hbg').addEventListener('click', () => {
+  document.getElementById('navul').classList.toggle('open');
+});
+document.querySelectorAll('.nav-ul a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navul').classList.remove('open'));
+});
+</script>
+</body>
+</html>
